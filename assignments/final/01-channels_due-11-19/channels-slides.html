@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SummerNest Channels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Two stacked 16:9 slides, same minimal language as the midterm slides. Print = one slide per landscape page. */
+:root {
+  --page: #e9eae7;
+  --page-fg: #1b1d1c;
+  --muted: #666b68;
+
+  --slide: #fafaf8;
+  --ink: #161817;
+  --soft: #6f7571;
+  --rule: #d3d6d2;
+  --accent: #2d6e9e;
+  --tint: #e8f0f6;
+
+  --f-body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--f-body); padding: 28px 16px 56px; }
+.deck { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+
+.slide {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  container-type: inline-size; overflow: hidden;
+  background: var(--slide); color: var(--ink);
+}
+.inner { position: absolute; inset: 0; padding: 4.2cqw 5.4cqw 4.4cqw; display: flex; flex-direction: column; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.brand { margin: 0; font-size: 2cqw; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.brand span { font-size: 1.05cqw; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-left: 1cqw; }
+.kicker { font-size: 1.05cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 0; }
+.title { font-weight: 700; font-size: 3cqw; line-height: 1.05; margin: .6cqw 0 0; }
+.facts { font-size: 1.8cqw; margin: .9cqw 0 0; color: var(--ink); max-width: 82cqw; line-height: 1.3; }
+.foot {
+  position: absolute; left: 5.4cqw; right: 5.4cqw; bottom: 1.5cqw;
+  font-size: .82cqw; line-height: 1.35; color: var(--soft); text-align: center; margin: 0;
+}
+.foot i { font-style: italic; }
+.h { font-size: 1.1cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0; }
+
+/* USP block */
+.usp { margin-top: 2.2cqw; padding: 1.8cqw 2.2cqw; background: var(--tint); border-left: .5cqw solid var(--accent); }
+.usp .line { margin: .5cqw 0 0; font-size: 2.6cqw; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.usp .parts { margin: .9cqw 0 0; font-size: 1.45cqw; color: var(--soft); }
+.usp .parts b { color: var(--accent); font-weight: 600; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1.2cqw 0 0; }
+th { font-size: 1.1cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 0 1.6cqw .4cqw 0; border-bottom: 1px solid var(--ink); }
+td { padding: .8cqw 1.6cqw .8cqw 0; border-bottom: 1px solid var(--rule); font-size: 1.6cqw; line-height: 1.25; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.n { width: 3cqw; font-weight: 700; color: var(--accent); }
+td.ch { font-weight: 700; }
+td.ch span { display: block; font-weight: 400; font-size: 1.35cqw; color: var(--soft); margin-top: .15cqw; }
+td.tgt { white-space: nowrap; color: var(--soft); }
+.num { font-weight: 700; color: var(--accent); }
+.pg { color: var(--soft); font-size: 1.2cqw; white-space: nowrap; }
+tr.skip td { color: var(--soft); }
+tr.skip td.n { color: var(--soft); font-size: 1.2cqw; letter-spacing: .1em; text-transform: uppercase; }
+
+.dist { margin-top: 1.6cqw; }
+.dist td { padding-top: .6cqw; padding-bottom: .6cqw; }
+.dist td.ch { width: 22cqw; }
+.dist td.how { width: 32cqw; }
+
+.promo td.ch { width: 25cqw; }
+.promo td.tgt { width: 13cqw; }
+
+.notes { margin-top: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.6cqw; row-gap: .5cqw; align-items: baseline; }
+.notes .k { font-size: 1.1cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.notes .v { font-size: 1.5cqw; line-height: 1.3; }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .deck { max-width: none; gap: 0; display: block; }
+  .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide" aria-label="USP and distribution">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Channels</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">How Students Get SummerNest</h2>
+
+      <div class="usp">
+        <p class="h">Unique selling proposition</p>
+        <p class="line">Every room verified in person, matched to your internship dates, for <span style="white-space:nowrap">$29 a year.</span></p>
+        <p class="parts"><b>No scams</b> &nbsp;·&nbsp; <b>No date hunting</b> &nbsp;·&nbsp; <b>A flat $29</b>, not Airbnb's ~15.5% host fee</p>
+      </div>
+
+      <table class="dist">
+        <tr><th>Distribution</th><th>How it works</th><th>Why</th></tr>
+        <tr>
+          <td class="ch">Mobile-first web app<span>Direct, no download</span></td>
+          <td class="how">Sign up with a school email from our 6 launch schools</td>
+          <td>Students need us once or twice in college, so they won't install an app. The web app is the product we validated in the MVP</td>
+        </tr>
+        <tr>
+          <td class="ch">School offices<span>Career, international student, housing</span></td>
+          <td class="how">Offices list SummerNest as a summer housing resource for students with internship offers</td>
+          <td>Students with an offer already go there for help. Free for us, and the school's name builds trust in a market full of scams</td>
+        </tr>
+      </table>
+
+      <div class="notes">
+        <div class="k">Launch scope</div>
+        <div class="v">Seattle ↔ SF Bay Area &nbsp;·&nbsp; UW Seattle, Northeastern Seattle, SF State, USF, UC Berkeley, Stanford</div>
+        <div class="k">Considered, not chosen</div>
+        <div class="v">Native app: used once or twice, not worth a download &nbsp;·&nbsp; Listing on Facebook Marketplace or Furnished Finder: we'd lose control of verification and the $29 paywall</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Promotion">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Channels</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">How We Promote It</h2>
+      <p class="facts">Our users are 18 to 24. The class data shows where they are.</p>
+
+      <table class="promo">
+        <tr><th></th><th>Channel</th><th>Target</th><th>Why (class data)</th></tr>
+        <tr>
+          <td class="n">1</td>
+          <td class="ch">Campus ambassadors<span>One per school</span></td>
+          <td class="tgt">Hosts + renters</td>
+          <td><span class="num">39%</span> of 15 to 25 year olds dislike website ads. A classmate's word beats a banner <span class="pg">p. 18</span></td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td class="ch">Instagram<span>Targeted ads, real verified rooms</span></td>
+          <td class="tgt">Renters</td>
+          <td><span class="num">71%</span> of 18 to 29 year olds use it, the highest in the data. We sell seeing the room; Instagram is built for photos <span class="pg">p. 21</span></td>
+        </tr>
+        <tr>
+          <td class="n">3</td>
+          <td class="ch">Facebook housing groups<span>Free posts inviting hosts</span></td>
+          <td class="tgt">Hosts</td>
+          <td><span class="num">70%</span> of 18 to 29 year olds use it, and sublet posts already live in these groups <span class="pg">p. 20</span></td>
+        </tr>
+        <tr class="skip">
+          <td class="n">Skip</td>
+          <td class="ch">TV, radio, print</td>
+          <td class="tgt"></td>
+          <td>This age group uses each of them the least of any age group <span class="pg">p. 4, 6, 11, 14</span></td>
+        </tr>
+      </table>
+
+      <div class="notes" style="margin-top: 1.8cqw;">
+        <div class="k">Timing</div>
+        <div class="v">Jan to Feb: recruit hosts first, since a renter who finds an empty site won't come back. Feb to May: push renters in peak search season</div>
+        <div class="k">Budget</div>
+        <div class="v">Year 1: ambassadors $3,000 &nbsp;·&nbsp; social ads $3,000</div>
+        <div class="k">Also</div>
+        <div class="v">RedNote posts for international students (team judgment, not in the class data)</div>
+      </div>
+    </div>
+    <p class="foot">Source: Statista, &ldquo;Media and Marketing Statistics by Age,&rdquo; class deck (Pew Research Center 2021, Nielsen 2020, AudienceProject 2018 to 2020).<br>&ldquo;Help plan and draft the Channels slides for SummerNest, a verified sublet marketplace for interns&rdquo; prompt. <i>Claude</i>, Opus 5.5 version, Anthropic, 18 Nov. 2026, claude.ai.</p>
+  </section>
+
+</main>
+</body>
+</html>

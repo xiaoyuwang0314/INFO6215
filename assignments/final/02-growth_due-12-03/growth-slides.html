@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SummerNest Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Two stacked 16:9 slides, same minimal language as the Channels slides. Print = one slide per landscape page. */
+:root {
+  --page: #e9eae7;
+  --page-fg: #1b1d1c;
+  --muted: #666b68;
+
+  --slide: #fafaf8;
+  --ink: #161817;
+  --soft: #6f7571;
+  --rule: #d3d6d2;
+  --accent: #2d6e9e;
+  --tint: #e8f0f6;
+
+  --f-body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--f-body); padding: 28px 16px 56px; }
+.deck { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+
+.slide {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  container-type: inline-size; overflow: hidden;
+  background: var(--slide); color: var(--ink);
+}
+.inner { position: absolute; inset: 0; padding: 4.2cqw 5.4cqw 4.4cqw; display: flex; flex-direction: column; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.brand { margin: 0; font-size: 2cqw; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.brand span { font-size: 1.05cqw; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-left: 1cqw; }
+.kicker { font-size: 1.05cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 0; }
+.title { font-weight: 700; font-size: 3cqw; line-height: 1.05; margin: .6cqw 0 0; }
+.foot {
+  position: absolute; left: 5.4cqw; right: 5.4cqw; bottom: 1.5cqw;
+  font-size: .82cqw; line-height: 1.35; color: var(--soft); text-align: center; margin: 0;
+}
+.foot i { font-style: italic; }
+.h { font-size: 1.1cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0; }
+
+/* Engine block */
+.engine { margin-top: 1.4cqw; padding: 1.3cqw 2.2cqw; background: var(--tint); border-left: .5cqw solid var(--accent); }
+.engine .line { margin: .4cqw 0 0; font-size: 2.1cqw; font-weight: 700; line-height: 1.2; }
+.engine .parts { margin: .7cqw 0 0; font-size: 1.4cqw; color: var(--soft); }
+.engine .parts b { color: var(--ink); font-weight: 600; }
+
+/* Loop */
+.loop { margin-top: 1.5cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3cqw; }
+.step { position: relative; border-top: .3cqw solid var(--accent); padding-top: .8cqw; }
+.step .t { font-size: 1.6cqw; font-weight: 700; margin: 0; }
+.step .t b { color: var(--accent); margin-right: .5cqw; }
+.step .d { font-size: 1.35cqw; line-height: 1.28; margin: .35cqw 0 0; color: var(--ink); }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -2.3cqw; top: .55cqw; font-size: 1.6cqw; color: var(--accent); }
+.back { margin: .7cqw 0 0; font-size: 1.25cqw; color: var(--soft); text-align: right; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1cqw 0 0; }
+th { font-size: 1.1cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 0 1.6cqw .4cqw 0; border-bottom: 1px solid var(--ink); }
+td { padding: .7cqw 1.6cqw .7cqw 0; border-bottom: 1px solid var(--rule); font-size: 1.5cqw; line-height: 1.25; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.ch { font-weight: 700; }
+td.ch span { display: block; font-weight: 400; font-size: 1.25cqw; color: var(--soft); margin-top: .15cqw; }
+.num { font-weight: 700; color: var(--accent); }
+.est { color: var(--soft); font-size: 1.2cqw; white-space: nowrap; }
+
+.metrics { margin-top: auto; }
+.loop { margin-bottom: 1.4cqw; }
+.metrics .est { display: block; margin-top: .15cqw; }
+.metrics td.ch { width: 22cqw; }
+.metrics td.tgt { width: 24cqw; }
+
+/* Slide 2 */
+.cols { margin-top: 1.2cqw; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.6cqw; flex: 1; }
+.col { display: flex; flex-direction: column; }
+.mon { margin: .6cqw 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.4cqw; row-gap: .6cqw; align-items: baseline; }
+.mon .k { font-size: 1.1cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.mon { row-gap: .9cqw; }
+.mon .v { font-size: 1.5cqw; line-height: 1.25; }
+.price { margin-top: 2.4cqw; }
+.price .big { font-size: 2.3cqw; font-weight: 700; margin: .3cqw 0 0; }
+.price table { margin-top: .6cqw; }
+.price td.ch { width: 12cqw; }
+.price td { font-size: 1.5cqw; padding-top: .7cqw; padding-bottom: .7cqw; }
+.rev .est { display: block; margin-top: .1cqw; }
+
+.rev td { font-size: 1.5cqw; }
+.rev td.v { text-align: right; white-space: nowrap; font-weight: 600; }
+.rev tr.total td { border-bottom: none; border-top: 1px solid var(--ink); padding-top: 1cqw; }
+.rev tr.total td:first-child { font-weight: 700; }
+.rev tr.total td.v { font-size: 2.6cqw; color: var(--accent); font-weight: 700; }
+.vs { margin: 1cqw 0 0; padding: 1.1cqw 1.4cqw; background: var(--tint); font-size: 1.4cqw; line-height: 1.3; }
+.vs b { color: var(--accent); }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .deck { max-width: none; gap: 0; display: block; }
+  .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide" aria-label="Growth engine and metrics">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Growth &amp; Commercialization</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">How SummerNest Grows</h2>
+
+      <div class="engine">
+        <p class="h">Engine of growth: viral</p>
+        <p class="line">Our hosts and renters are often the same students. Every member has a room to share or a friend moving to the same city.</p>
+        <p class="parts"><b>Not paid:</b> $29 once a year leaves little profit to fund ads &nbsp;·&nbsp; <b>Not sticky:</b> students need us once or twice in college</p>
+      </div>
+
+      <div class="loop">
+        <div class="step"><p class="t"><b>1</b>Seed</p><p class="d">School offices and campus ambassadors bring the first members</p></div>
+        <div class="step"><p class="t"><b>2</b>Share</p><p class="d">Hosts send verified listings to classmates. Renters send good finds to friends</p></div>
+        <div class="step"><p class="t"><b>3</b>Sign up</p><p class="d">Friends join through the link with their school email</p></div>
+        <div class="step"><p class="t"><b>4</b>Pay</p><p class="d">They buy the $29 membership to chat, then share their own listings. <span class="num">↻ Back to step 2</span></p></div>
+      </div>
+
+      <table class="metrics">
+        <tr><th>Metric</th><th>How we measure it</th><th>Target</th></tr>
+        <tr>
+          <td class="ch">Viral coefficient</td>
+          <td>New sign-ups from members' share links ÷ members. Every share link carries the member's ID</td>
+          <td><span class="num">≥ 0.3</span> <span class="est">estimate</span></td>
+        </tr>
+        <tr>
+          <td class="ch">Sign-up to paid</td>
+          <td>% of verified sign-ups who buy the $29 membership</td>
+          <td><span class="num">30%</span> <span class="est">break-even: 376 members</span></td>
+        </tr>
+        <tr>
+          <td class="ch">Host join-to-reply</td>
+          <td>% of hosts with waiting messages who pay to reply</td>
+          <td><span class="num">≥ 10%</span> <span class="est">below this, hosts reply free</span></td>
+        </tr>
+      </table>
+    </div>
+    <p class="foot">Sources: Ries, <i>The Lean Startup</i>, Ch. 10 (engines of growth); INFO 6215 Lecture 9, &ldquo;Growth &amp; Monetization&rdquo;; SummerNest Midterm Report, Oct. 2026.</p>
+  </section>
+
+  <section class="slide" aria-label="Monetization, pricing and Year 1 revenue">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Growth &amp; Commercialization</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">How SummerNest Makes Money</h2>
+
+      <div class="cols">
+        <div class="col">
+          <p class="h">Monetization</p>
+          <div class="mon">
+            <div class="k">We charge for</div>
+            <div class="v">Access to verified, date-matched rooms</div>
+            <div class="k">Free</div>
+            <div class="v">Posting and room verification</div>
+            <div class="k">Paid</div>
+            <div class="v">$29 a year for all photos, details and chat</div>
+            <div class="k">No commission</div>
+            <div class="v">We never touch rent money</div>
+          </div>
+
+          <div class="price">
+            <p class="h">Pricing</p>
+            <p class="big">$29 a year, one price</p>
+            <table>
+              <tr>
+                <td class="ch">Value-based</td>
+                <td>Airbnb ~$700 a summer, Furnished Finder $199 a year. $29 is under 1% of rent</td>
+              </tr>
+              <tr>
+                <td class="ch">Both roles</td>
+                <td>One $29 covers listing and renting</td>
+              </tr>
+              <tr>
+                <td class="ch">Yearly</td>
+                <td>One decision per search season</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="col">
+          <p class="h">Year 1 revenue</p>
+          <table class="rev">
+            <tr><td>Sign-ups from our channels <span class="est">midterm estimate</span></td><td class="v">2,666</td></tr>
+            <tr><td>Plus viral: each member brings 0.3 new sign-ups <span class="est">estimate</span></td><td class="v">× 1.3 = 3,466</td></tr>
+            <tr><td>Buy the $29 membership (30%)</td><td class="v">1,040 members</td></tr>
+            <tr class="total"><td>Year 1 revenue<br><span class="est">1,040 × $29</span></td><td class="v">≈ $30,160</td></tr>
+          </table>
+          <p class="vs">Midterm estimate: <b>$23,200</b>. The increase comes only from the viral assumption.</p>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Sources: SummerNest Midterm Report, Oct. 2026 (revenue funnel, benchmarks); INFO 6215 Lecture 9 (value-based pricing, pricing structure).<br>&ldquo;Help plan and draft the Growth and Commercialization slides for SummerNest, a verified sublet marketplace for interns&rdquo; prompt. <i>Claude</i>, Opus 5.5 version, Anthropic, 1 Dec. 2026, claude.ai.</p>
+  </section>
+
+</main>
+</body>
+</html>
