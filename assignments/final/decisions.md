@@ -77,10 +77,12 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - 为什么：受众都是 Seattle 学生；暑假要离开 Seattle 的学生是我们 host 的来源。零成本，不占 promotion 预算。条款简单就够了，rubric 没有要求合作复杂，只要求写清楚各方在乎什么、negotiation strategy 和 final terms。
 - 依据：Reowno 的 Teams 消息；用户决定；instructions #2 和第 32 行（两组报告里的 term sheet 必须一致）。
 - 会前准备：`03-partnerships_due-12-10/reowno-our-side.md`。各自的具体推广位置是我们的建议，会上一起定。
-- 已经约好会谈。谈完后要把最终的 term sheet 发给 Reowno 确认，再更新这条。
+- 最终条款已定（2026-12-03），全文见 `03-partnerships_due-12-10/term-sheet.md`，报告里原样照抄，不改一个字。
+- 变更（2026-12-03）：旧版只有我们提的基本结构。Reowno 补了四项：referral link 追踪加每月互报总数、不共享个人数据、推广文案和品牌对外发布前互相批准、具体日期 2027-01-01 到 2027-06-30。我们全部接受。Reowno 那边的推广对象也从"暑假要搬走的卖家"扩大到"暑假搬家或临时搬走的用户"。
+- Negotiation strategy：collaborative，也就是双方利益一致，一起把整体利益做大。我们提出基本结构，对方补充细节，我们全部接受。原因是新加的条款同时保护双方，日期也覆盖我们 1 到 5 月的推广期（F5）。准备过的让步（延长期限）没有用上。
+- 依据：Reowno 的回复和最终 term sheet（Teams 消息）；用户决定直接同意。
 
 ## 还没定的
 
 - F3：雇主渠道最后放 distribution 还是 partnerships。（可以放进 partnerships Part 1 的真实公司评估，还没定）
 - F8：ambassador 人数，以及 $100 是一次性还是按学期付。
-- F12：和 Reowno 的最终条款（谈完后定）。
