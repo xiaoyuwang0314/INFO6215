@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SummerNest Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Two stacked 16:9 slides, same minimal language as the Channels and Growth slides. Print = one slide per landscape page. */
+:root {
+  --page: #e9eae7;
+  --page-fg: #1b1d1c;
+  --muted: #666b68;
+
+  --slide: #fafaf8;
+  --ink: #161817;
+  --soft: #6f7571;
+  --rule: #d3d6d2;
+  --accent: #2d6e9e;
+  --tint: #e8f0f6;
+
+  --f-body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--f-body); padding: 28px 16px 56px; }
+.deck { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+
+.slide {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  container-type: inline-size; overflow: hidden;
+  background: var(--slide); color: var(--ink);
+}
+.inner { position: absolute; inset: 0; padding: 4.2cqw 5.4cqw 4.4cqw; display: flex; flex-direction: column; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.brand { margin: 0; font-size: 2cqw; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.brand span { font-size: 1.05cqw; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-left: 1cqw; }
+.kicker { font-size: 1.05cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 0; }
+.title { font-weight: 700; font-size: 3cqw; line-height: 1.05; margin: .6cqw 0 0; }
+.foot {
+  position: absolute; left: 5.4cqw; right: 5.4cqw; bottom: 1.5cqw;
+  font-size: .82cqw; line-height: 1.35; color: var(--soft); text-align: center; margin: 0;
+}
+.foot i { font-style: italic; }
+.h { font-size: 1.1cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0; }
+
+/* Intro band */
+.band { margin-top: 1.4cqw; padding: 1.3cqw 2.2cqw; background: var(--tint); border-left: .5cqw solid var(--accent); }
+.band .line { margin: .4cqw 0 0; font-size: 2cqw; font-weight: 700; line-height: 1.2; }
+.city { color: var(--accent); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1cqw 0 0; }
+th { font-size: 1.1cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 0 1.6cqw .4cqw 0; border-bottom: 1px solid var(--ink); }
+td { padding: .7cqw 1.6cqw .7cqw 0; border-bottom: 1px solid var(--rule); font-size: 1.5cqw; line-height: 1.25; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.ch { font-weight: 700; }
+td.ch span { display: block; font-weight: 400; font-size: 1.2cqw; color: var(--soft); margin-top: .15cqw; }
+.tag { display: inline-block; font-size: 1.05cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .2cqw; }
+.est { color: var(--soft); font-size: 1.2cqw; }
+
+.sides { margin-top: 2cqw; }
+.sides td { padding-top: 1.3cqw; padding-bottom: 1.3cqw; font-size: 1.55cqw; }
+.sides td.ch { width: 15cqw; font-size: 1.8cqw; }
+.sides td.job { width: 24cqw; }
+.sides td.mon { width: 26cqw; }
+.sides tr.new td { background: var(--tint); }
+.sides tr.new td:first-child { box-shadow: inset .5cqw 0 0 var(--accent); padding-left: 1.4cqw; }
+.sides td:first-child { padding-left: 1.4cqw; }
+.sides th:first-child { padding-left: 1.4cqw; }
+.step .back { display: block; margin-top: .3cqw; font-size: 1.2cqw; font-weight: 600; color: var(--accent); }
+
+/* Slide 2: loop */
+.loop { margin-top: 1.4cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3cqw; }
+.step { position: relative; border-top: .3cqw solid var(--accent); padding-top: .7cqw; }
+.step .t { font-size: 1.5cqw; font-weight: 700; margin: 0; line-height: 1.2; }
+.step .t b { color: var(--accent); margin-right: .5cqw; }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -2.3cqw; top: .5cqw; font-size: 1.6cqw; color: var(--accent); }
+.num { font-weight: 700; color: var(--accent); }
+.boost { margin: 1cqw 0 0; padding: .8cqw 1.4cqw; background: var(--tint); font-size: 1.4cqw; line-height: 1.3; }
+.boost b { color: var(--accent); }
+
+.cols { margin-top: 1.8cqw; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.4cqw; }
+.kick td { font-size: 1.35cqw; padding-top: .6cqw; padding-bottom: .6cqw; }
+.kick td.ch { width: 10cqw; }
+.note { margin: .8cqw 0 0; font-size: 1.25cqw; line-height: 1.3; color: var(--soft); }
+.note b { color: var(--ink); font-weight: 600; }
+
+.dis { list-style: none; margin: .9cqw 0 0; padding: 0; }
+.dis li { padding: .65cqw 0; border-bottom: 1px solid var(--rule); font-size: 1.35cqw; line-height: 1.28; }
+.dis li:first-child { border-top: 1px solid var(--ink); }
+.dis b { display: block; font-size: 1.45cqw; }
+.dis li.key b { color: var(--accent); }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .deck { max-width: none; gap: 0; display: block; }
+  .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide" aria-label="Three sides of the platform">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Multi-sided Platform</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">Three Sides, One Platform</h2>
+
+      <div class="band">
+        <p class="h">New third side: employers</p>
+        <p class="line">SummerNest connects hosts and renters. We add employers that hire summer interns in <span class="city">Seattle</span> and the <span class="city">Bay Area</span>.</p>
+      </div>
+
+      <table class="sides">
+        <tr><th>Side</th><th>Job to be done</th><th>What SummerNest gives them</th><th>Monetize or subsidize</th></tr>
+        <tr>
+          <td class="ch">Hosts</td>
+          <td class="job">Sublet my room while I'm away for the summer</td>
+          <td>Free listing and room verification, matched to renters with the right dates</td>
+          <td class="mon"><span class="tag">Subsidize</span><br>Listing and verification are free. $29 to reply to renters</td>
+        </tr>
+        <tr>
+          <td class="ch">Renters</td>
+          <td class="job">Find a safe room for my internship dates</td>
+          <td>Verified rooms matched to internship dates</td>
+          <td class="mon"><span class="tag">Monetize</span><br>$29 a year to see full details and chat</td>
+        </tr>
+        <tr class="new">
+          <td class="ch">Employers<span>new</span></td>
+          <td class="job">Get incoming interns housed and ready on day one</td>
+          <td>One trusted place to send interns for verified housing. A recruiting perk</td>
+          <td class="mon"><span class="tag">Monetize</span><br>Buy $29 memberships for their interns in bulk</td>
+        </tr>
+      </table>
+    </div>
+    <p class="foot">Sources: SummerNest Midterm Report, Oct. 2026 (membership model, room verification); INFO 6215 Week 11 activity, Vinted multi-sided platform worksheets.</p>
+  </section>
+
+  <section class="slide" aria-label="Flywheel, ignition and disintermediation">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Multi-sided Platform</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">Flywheel and Disintermediation</h2>
+
+      <div class="loop">
+        <div class="step"><p class="t"><b>1</b>More verified rooms</p></div>
+        <div class="step"><p class="t"><b>2</b>More renters find a match</p></div>
+        <div class="step"><p class="t"><b>3</b>Hosts get more messages and pay to reply</p></div>
+        <div class="step"><p class="t"><b>4</b>More hosts list their rooms</p><span class="back">↻ Back to step 1</span></div>
+      </div>
+      <p class="boost"><b>Employers speed it up:</b> one employer brings a whole intern class with fixed dates, so hosts know demand is coming.</p>
+
+      <div class="cols">
+        <div>
+          <p class="h">Kick-starting the flywheel</p>
+          <table class="kick">
+            <tr><th>Side</th><th>Focus</th><th>Why</th></tr>
+            <tr>
+              <td class="ch">Hosts<span>first, Jan to Feb</span></td>
+              <td>Free listing and verification. Ambassadors and school offices</td>
+              <td>Verified rooms are the scarce side</td>
+            </tr>
+            <tr>
+              <td class="ch">Renters<span>Feb to May</span></td>
+              <td>Peak search season. Many are our own hosts</td>
+              <td>Already searching, easy to reach</td>
+            </tr>
+            <tr>
+              <td class="ch">Employers<span>once rooms are live</span></td>
+              <td>2 to 3 employers for summer 2027, via career centers</td>
+              <td>Harder to sign, so we show rooms first</td>
+            </tr>
+          </table>
+          <p class="note"><b>Sharing alone won't grow us</b> (viral coefficient 0.3, estimate). School offices and ambassadors bring in new members every season.</p>
+        </div>
+
+        <div>
+          <p class="h">Preventing disintermediation</p>
+          <ul class="dis">
+            <li class="key"><b>We charge before contact, not on the deal</b>No commission on rent, so an off-platform deal costs us nothing</li>
+            <li><b>Contact details stay hidden</b>until both sides are members</li>
+            <li><b>Trust lives on SummerNest</b>"Room verified ✓", date matching and scam reports only work here</li>
+            <li><b>Employers renew each year</b>Cheaper than finding housing intern by intern</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Sources: INFO 6215 Week 11 activity, Vinted worksheets (lever selector); SummerNest Midterm Report, Oct. 2026; SummerNest Growth slides, Dec. 2026.<br>&ldquo;Help plan and draft the Multi-sided Platform slides for SummerNest, a verified sublet marketplace for interns&rdquo; prompt. <i>Claude</i>, Opus 5.5 version, Anthropic, 9 Dec. 2026, claude.ai.</p>
+  </section>
+
+</main>
+</body>
+</html>

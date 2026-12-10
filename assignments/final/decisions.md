@@ -20,9 +20,10 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - 考虑过但没选：native app（一年用一两次，不值得下载）；挂到 Facebook Marketplace 或 Furnished Finder 上（会失去对验证和 $29 paywall 的控制）。
 - 变更（2026-11-18）：rubric 复查后补上"考虑过但没选"，回应 instructions 里的 "assessment"。旧版只有选了什么和理由。
 
-**F3. 雇主渠道（公司 HR 把链接发给 incoming interns）暂时不放 distribution，先留给 extra credit partnerships，待定**（2026-11-18）
-- 为什么：和班上其他组不一定能合作成，先留着备用。
+**F3. 雇主不放 distribution，也不放 partnerships，作为 multi-sided platform 的第三边（见 F13）**（2026-12-09）
+- 为什么：instructions 要求已经是两边的平台再加一边，雇主有现成的痛点（实习生找房），放在这里最合适。
 - 依据：用户决定。
+- 变更（2026-12-09）：旧版（2026-11-18）是"暂时不放 distribution，先留给 extra credit partnerships，待定"，当时的理由是和班上其他组不一定能合作成，先留着备用。
 
 **F4. USP："Every room verified in person, matched to your internship dates, for $29 a year."**（2026-11-18）
 - 为什么：三部分分别对应三个痛点：骗局（D3 room verification）、日期对不上、付费选项太贵（$29 vs Airbnb ~15.5%）。
@@ -71,16 +72,38 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - 0.3 是估计，slides 上要标出来。
 - 依据：我的建议，用户同意；instructions 要求用新的 growth 假设更新收入。
 
-## Strategic Partnerships（03-partnerships, due 12-10, extra credit）
+**TA 对 Growth slides 的反馈（2026-12-09 记录），final report 里要补：**
+- T3. Viral coefficient 0.3 小于 1，分享本身撑不起增长。要说明学校机构和 ambassadors 每季持续带进新会员。MSP slides 的 ignition 部分也会回应这一点。
+- T4. 30% 注册付费率偏高，要简单解释为什么，比如学生必须付费才能聊天。
+- T5. 加一个 Year 1 之后的简单视图，比如增加学校或城市对之后的收入。
+- 依据：Sagar 邮件。整体评价是 "one of the strongest submissions"。
+
+## Multi-sided Platform（03-msp, due 12-10）
+
+**F13. 第三边是 employer：在 Seattle 和 Bay Area 招 summer intern 的公司**（2026-12-09）
+- 为什么：SummerNest 已经有 host 和 renter 两边，instructions 要求再加一边。实习生找不到住处，公司 HR 本来就头疼。学校机构已经是 distribution channel，本地商家打广告离核心需求太远，所以不选。
+- 依据：instructions 第 4 条；我的建议，用户同意。
+
+**F14. Employer 替实习生批量买 $29 会员，不加新价格**（2026-12-09）
+- 为什么：和 F10 单一价格一致，不需要另外定价。
+- 依据：我的建议，用户同意。
+
+## Strategic Partnerships（04-partnerships, due 12-10, extra credit）
 
 **F12. 班级合作方选 Reowno（Pooja Kanth & Kavya Patel），接受她们提议的结构：只在 Seattle、互相推广、不涉及钱、non-exclusive、6 个月、提前 30 天通知退出**（2026-12-01）
 - 为什么：受众都是 Seattle 学生；暑假要离开 Seattle 的学生是我们 host 的来源。零成本，不占 promotion 预算。条款简单就够了，rubric 没有要求合作复杂，只要求写清楚各方在乎什么、negotiation strategy 和 final terms。
 - 依据：Reowno 的 Teams 消息；用户决定；instructions #2 和第 32 行（两组报告里的 term sheet 必须一致）。
-- 会前准备：`03-partnerships_due-12-10/reowno-our-side.md`。各自的具体推广位置是我们的建议，会上一起定。
-- 已经约好会谈。谈完后要把最终的 term sheet 发给 Reowno 确认，再更新这条。
+- 会前准备：`04-partnerships_due-12-10/reowno-our-side.md`。各自的具体推广位置是我们的建议，会上一起定。
+- 最终条款已定（2026-12-03），全文见 `04-partnerships_due-12-10/term-sheet.md`，报告里原样照抄，不改一个字。
+- 变更（2026-12-03）：旧版只有我们提的基本结构。Reowno 补了四项：referral link 追踪加每月互报总数、不共享个人数据、推广文案和品牌对外发布前互相批准、具体日期 2027-01-01 到 2027-06-30。我们全部接受。Reowno 那边的推广对象也从"暑假要搬走的卖家"扩大到"暑假搬家或临时搬走的用户"。
+- Negotiation strategy：collaborative，也就是双方利益一致，一起把整体利益做大。我们提出基本结构，对方补充细节，我们全部接受。原因是新加的条款同时保护双方，日期也覆盖我们 1 到 5 月的推广期（F5）。准备过的让步（延长期限）没有用上。
+- 依据：Reowno 的回复和最终 term sheet（Teams 消息）；用户决定直接同意。
+
+**F15. Part 1 的合作伙伴分 3 类：学校机构（channel，不涉及钱）、身份验证技术（Persona / Stripe Identity）、renters insurance（Lemonade，referral）**（2026-12-09）
+- 为什么：学校机构顺便回应 T1；现在靠人工验证，规模大了要靠技术；保险是 renter 搬家时的相关需求。
+- 依据：rubric 要求 "Real companies are assessed"；我的建议，用户同意。具体公司信息做 slides 时再查证。
+- Slide 上放精简版 term sheet，report 里放 `term-sheet.md` 全文。
 
 ## 还没定的
 
-- F3：雇主渠道最后放 distribution 还是 partnerships。（可以放进 partnerships Part 1 的真实公司评估，还没定）
 - F8：ambassador 人数，以及 $100 是一次性还是按学期付。
-- F12：和 Reowno 的最终条款（谈完后定）。

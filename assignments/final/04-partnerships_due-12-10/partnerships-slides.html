@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SummerNest Partnerships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Two stacked 16:9 slides, same minimal language as the Channels, Growth and MSP slides. Print = one slide per landscape page. */
+:root {
+  --page: #e9eae7;
+  --page-fg: #1b1d1c;
+  --muted: #666b68;
+
+  --slide: #fafaf8;
+  --ink: #161817;
+  --soft: #6f7571;
+  --rule: #d3d6d2;
+  --accent: #2d6e9e;
+  --tint: #e8f0f6;
+
+  --f-body: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #141615; --page-fg: #e6e8e6; --muted: #9ba19d; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--f-body); padding: 28px 16px 56px; }
+.deck { max-width: 1100px; margin: 0 auto; display: grid; gap: 28px; }
+
+.slide {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  container-type: inline-size; overflow: hidden;
+  background: var(--slide); color: var(--ink);
+}
+.inner { position: absolute; inset: 0; padding: 4.2cqw 5.4cqw 4.4cqw; display: flex; flex-direction: column; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.brand { margin: 0; font-size: 2cqw; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.brand span { font-size: 1.05cqw; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-left: 1cqw; }
+.kicker { font-size: 1.05cqw; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin: 0; }
+.title { font-weight: 700; font-size: 3cqw; line-height: 1.05; margin: .6cqw 0 0; }
+.foot {
+  position: absolute; left: 5.4cqw; right: 5.4cqw; bottom: 1.5cqw;
+  font-size: .82cqw; line-height: 1.35; color: var(--soft); text-align: center; margin: 0;
+}
+.foot i { font-style: italic; }
+.h { font-size: 1.1cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.est { color: var(--soft); font-size: 1.15cqw; white-space: nowrap; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1cqw 0 0; }
+th { font-size: 1.1cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 0 1.6cqw .4cqw 0; border-bottom: 1px solid var(--ink); }
+td { padding: .7cqw 1.6cqw .7cqw 0; border-bottom: 1px solid var(--rule); font-size: 1.5cqw; line-height: 1.25; vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.ch { font-weight: 700; }
+td.ch span { display: block; font-weight: 400; font-size: 1.2cqw; color: var(--soft); margin-top: .15cqw; }
+.tag { display: inline-block; font-size: 1.05cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.co { font-weight: 700; color: var(--accent); }
+
+/* Slide 1 */
+.partners { margin-top: 2cqw; }
+.partners td { padding-top: 1.3cqw; padding-bottom: 1.3cqw; }
+.partners td.ch { width: 14cqw; font-size: 1.7cqw; }
+.partners td.cmp { width: 22cqw; }
+.partners td.rel { width: 15cqw; }
+.band { margin-top: auto; padding: 1.2cqw 2.2cqw; background: var(--tint); border-left: .5cqw solid var(--accent); }
+.band .line { margin: .35cqw 0 0; font-size: 1.6cqw; line-height: 1.3; }
+
+/* Slide 2 */
+.intro { margin: .9cqw 0 0; font-size: 1.5cqw; color: var(--soft); }
+.intro b { color: var(--ink); }
+.cols { margin-top: 1.6cqw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.6cqw; }
+.mat th { color: var(--accent); }
+.mat td { font-size: 1.4cqw; width: 50%; }
+.strat { margin-top: 2cqw; }
+.strat .big { font-size: 2cqw; font-weight: 700; margin: .4cqw 0 0; }
+.strat p.d { font-size: 1.4cqw; line-height: 1.32; margin: .5cqw 0 0; }
+.terms td { font-size: 1.35cqw; padding-top: .55cqw; padding-bottom: .55cqw; }
+.terms td.ch { width: 9.5cqw; }
+.full { margin: .7cqw 0 0; font-size: 1.2cqw; color: var(--soft); }
+
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .deck { max-width: none; gap: 0; display: block; }
+  .slide { width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide" aria-label="Partnership strategy and real companies">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Strategic Partnerships</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">Who We Partner With</h2>
+
+      <table class="partners">
+        <tr><th>Partner type</th><th>Real company</th><th>Relationship</th><th>Why them</th></tr>
+        <tr>
+          <td class="ch">School offices<span>trust and reach</span></td>
+          <td class="cmp"><span class="co">UW Career &amp; Internship Center</span>, plus career and international student offices at our 6 schools</td>
+          <td class="rel"><span class="tag">Channel</span><br>No money</td>
+          <td>Students with offers already ask them for help. We give them a free, verified housing resource, so fewer students get scammed</td>
+        </tr>
+        <tr>
+          <td class="ch">ID verification<span>scale</span></td>
+          <td class="cmp"><span class="co">Persona</span> first choice<br><span class="co">Stripe Identity</span> backup</td>
+          <td class="rel"><span class="tag">Vendor</span><br>We pay per check</td>
+          <td>Checking IDs by hand won't scale. Persona has a free startup plan. Stripe Identity is about $1.50 a check <span class="est">estimate</span>. Room photos stay with our team</td>
+        </tr>
+        <tr>
+          <td class="ch">Renters insurance<span>extra value</span></td>
+          <td class="cmp"><span class="co">Lemonade</span></td>
+          <td class="rel"><span class="tag">Referral</span></td>
+          <td>Covers WA and CA, from about $5 a month. Renters see it after they book</td>
+        </tr>
+      </table>
+
+      <div class="band">
+        <p class="h">Why school offices trust a new service</p>
+        <p class="line">Every room is verified, we charge no commission, and we only ask them to share a link.</p>
+      </div>
+    </div>
+    <p class="foot">Sources: careers.uw.edu; withpersona.com/pricing; stripe.com/identity (US price from third-party reviews); lemonade.com/renters. Accessed Dec. 2026.</p>
+  </section>
+
+  <section class="slide" aria-label="Class partnership with Reowno">
+    <div class="inner">
+      <div class="topline"><p class="brand">SummerNest<span>Strategic Partnerships</span></p><p class="kicker">Xiaoyu Wang &amp; Aurora Ouyang</p></div>
+      <h2 class="title">Class Partner: Reowno</h2>
+      <p class="intro"><b>Reowno</b> (Pooja Kanth &amp; Kavya Patel) is a used furniture marketplace for students in Seattle.</p>
+
+      <div class="cols">
+        <div>
+          <p class="h">What mattered</p>
+          <table class="mat">
+            <tr><th>SummerNest</th><th>Reowno</th></tr>
+            <tr><td>More hosts: students leaving Seattle for the summer</td><td>More buyers: students arriving in Seattle</td></tr>
+            <tr><td>Visibility in our Feb to May search season</td><td>Clear tracking and control over their brand</td></tr>
+          </table>
+
+          <div class="strat">
+            <p class="h">Negotiation strategy</p>
+            <p class="big">Collaborative</p>
+            <p class="d">Our interests were aligned, so we aimed to grow the value for both sides. We proposed a simple structure. Reowno added tracking, brand approval and dates. We accepted all of it, because each term protects both teams.</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="h">Final terms</p>
+          <table class="terms">
+            <tr><td class="ch">Scope</td><td>Seattle only</td></tr>
+            <tr><td class="ch">SummerNest</td><td>Reowno link in move-in info after a Seattle booking is confirmed</td></tr>
+            <tr><td class="ch">Reowno</td><td>Shows SummerNest to users planning a summer move or temporary relocation</td></tr>
+            <tr><td class="ch">Tracking</td><td>Separate referral links. Monthly visit and sign-up counts. No personal data shared</td></tr>
+            <tr><td class="ch">Branding</td><td>Each team approves the other's wording first</td></tr>
+            <tr><td class="ch">Money</td><td>None. Non-exclusive</td></tr>
+            <tr><td class="ch">Term</td><td>Jan 1 to Jun 30, 2027. 30 days' written notice to exit</td></tr>
+          </table>
+          <p class="full">Summary. Full term sheet in our Final Report.</p>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Source: SummerNest x Reowno Final Agreed Term Sheet, Dec. 2026.<br>&ldquo;Help plan and draft the Strategic Partnerships slides for SummerNest, a verified sublet marketplace for interns&rdquo; prompt. <i>Claude</i>, Opus 5.5 version, Anthropic, 9 Dec. 2026, claude.ai.</p>
+  </section>
+
+</main>
+</body>
+</html>
