@@ -50,10 +50,13 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - T2. 把 $6,000 预算和预期产出挂钩（比如每个 ambassador 招多少 host、广告带来多少注册），并且要和 Business Case 对得上。
 - 依据：TA 邮件。整体评价是 "one of the strongest submissions"。
 
-**F8. Campus ambassador 报酬改成 $100 加一个免费会员**（2026-12-01）
-- 为什么：用户判断这样能带来更多客户和收入。
-- 依据：用户决定。
-- 变更：midterm report 是每校 1 人 × $500 = $3,000。人数和 $100 是一次性还是按学期付，还没定。
+**F8. Campus ambassador：12 人（每校 2 人），每人 $100 加一个免费会员，只在春季搜房季付一次**（2026-12-01，2026-12-15 定下人数和付法）
+- 为什么：用户判断这样能带来更多客户和收入。每校 2 人可以覆盖国际学生和本地学生两个圈子。工作集中在 1 到 5 月（F5），秋季没有搜房需求，所以不按学期付。
+- 现金 12 × $100 = $1,200，免费会员少收 12 × $29 = $348。
+- T2 的目标（估计）：每人 10 个验证房源 + 100 个注册，合计 120 个房源、1,200 个注册；social ads $3,000 带来剩下约 1,466 个注册（约 $2.05 一个，在 midterm R3 的 ≤ $2.25 以内）。
+- 考虑过但没选：让 ambassador 发 10% 折扣码。和 F10（不做 referral 折扣）冲突，$2.90 也太小，而且专属链接已经能追踪效果。
+- 依据：用户决定；人数和付法是我的建议，用户同意。
+- 变更：midterm report 是每校 1 人 × $500 = $3,000。12-01 版只定了 $100 加免费会员，人数和付法待定。
 - 用在哪：final report 的 Channels 和 Business Case（回应 T2），不放进 Growth slides。
 
 ## Growth & Commercialization（02-growth, due 12-03）
@@ -88,6 +91,12 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - 为什么：和 F10 单一价格一致，不需要另外定价。
 - 依据：我的建议，用户同意。
 
+**TA 对 MSP slides 的反馈（2026-12-15 记录），final report 里要补：**
+- T8. Host 标的是 "subsidize"，但回复要付 $29。要说清楚：发布和验证免费，只有回复要付钱；如果有消息的 host 里付费的不到 10%，就改成免费回复（midterm D6）。
+- T9. 写清楚 employer 除了批量买会员还能得到什么，比如团体折扣，或者一个能看到哪些实习生已经找到房的简单视图，让它们有理由付钱和续约。
+  - 已定（2026-12-15）：给 employer 一个简单的住房 dashboard，显示哪些实习生已经找到验证过的房间、哪些还需要帮忙。价格仍是每个实习生 $29。不做团体折扣，因为和 F10（单一价格、不打折）冲突。依据：我的建议，用户同意。
+- 依据：Sagar 邮件。整体评价是 "one of the strongest submissions"。
+
 ## Strategic Partnerships（04-partnerships, due 12-10, extra credit）
 
 **F12. 班级合作方选 Reowno（Pooja Kanth & Kavya Patel），接受她们提议的结构：只在 Seattle、互相推广、不涉及钱、non-exclusive、6 个月、提前 30 天通知退出**（2026-12-01）
@@ -104,6 +113,13 @@ Midterm 的决定见 `../midterm/decisions.md`，这里不重复，除非 final 
 - 依据：rubric 要求 "Real companies are assessed"；我的建议，用户同意。具体公司信息做 slides 时再查证。
 - Slide 上放精简版 term sheet，report 里放 `term-sheet.md` 全文。
 
+**TA 对 Partnerships slides 的反馈（2026-12-15 记录），final report 里要补：**
+- T6. 我们全盘接受了 Reowno 的修改，要简单说明我们不会接受什么，以及为什么接受这些条款是对的选择。
+  - 已定（2026-12-15）：不会接受的 4 条：exclusivity（挡住其他合作）、任何付款或分成（双方价值相当，预算小）、共享用户个人数据（用户把 ID 照片交给我们）、合作期在 5 月前结束（错过搜房高峰）。Reowno 的提议都在这 4 条之内，新加的条款保护双方，所以全部接受。依据：会前准备，我的建议，用户同意。
+- T7. 写清楚和 Lemonade 的 referral 关系是什么样的，比如每个注册 SummerNest 能不能赚钱。我们查不到 Lemonade 有没有返佣。
+  - 已定（2026-12-15）：向 Lemonade 要每张保单的 referral fee；对方不给，就把链接作为给 renter 的免费附加服务。两种情况都不算进收入预测。依据：我的建议，用户同意。
+- 依据：Sagar 邮件。TA 也确认我们的 term sheet 和 Reowno slides 上的一致。
+
 ## 还没定的
 
-- F8：ambassador 人数，以及 $100 是一次性还是按学期付。
+（目前没有）
