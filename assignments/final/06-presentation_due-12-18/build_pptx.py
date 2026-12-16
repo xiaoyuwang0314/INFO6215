@@ -292,7 +292,7 @@ steps(s, L, 3.4, CW, [
 table(s, L, 4.6, [3.4, 4.6, 3.83], [
     ["Metric", "Measured by", "Target"],
     ["Viral coefficient", "Share-link sign-ups ÷ members", [("≥ 0.3", 16, True, A), ("  < 1, so seeding is a must", 12, False, SOFT)]],
-    ["Sign-up to paid", "Sign-ups who buy $29", [("30%", 16, True, A), ("  break-even 309 members", 12, False, SOFT)]],
+    ["Sign-up to paid", "Sign-ups who buy $29", [("30%", 16, True, A), ("  target, break-even is 8.9%", 12, False, SOFT)]],
     ["Host join-to-reply", "Hosts who pay to reply", [("≥ 10%", 16, True, A), ("  else replies go free", 12, False, SOFT)]],
 ], size=15, row_h=0.46)
 footer(s, "Sources: Ries, The Lean Startup, Ch. 10 (engines of growth); INFO 6215 Lecture 9, “Growth & Monetization.”")
@@ -376,10 +376,11 @@ for deg in (45, 135, 225, 315):  # clockwise arrowheads between nodes
     tri.shadow.inherit = False
 NW, NH = 1.7, 0.66
 for deg, num, text in ((0, "1", "More verified rooms"), (90, "2", "More renters match"),
-                       (180, "3", "Hosts pay to reply"), (270, "4", "More hosts list")):
+                       (180, "3", "Hosts get messages"), (270, "4", "More hosts list")):
     t = math.radians(deg)
     nx, ny = CX + RAD * math.sin(t), CY - RAD * math.cos(t)
-    node = s.shapes.add_shape(5, Inches(nx - NW / 2), Inches(ny - NH / 2), Inches(NW), Inches(NH))  # rounded rect
+    nh = NH + 0.24 if num == "3" else NH
+    node = s.shapes.add_shape(5, Inches(nx - NW / 2), Inches(ny - nh / 2), Inches(NW), Inches(nh))  # rounded rect
     node.fill.solid()
     node.fill.fore_color.rgb = BG
     node.line.color.rgb = ACCENT
@@ -388,10 +389,15 @@ for deg, num, text in ((0, "1", "More verified rooms"), (90, "2", "More renters 
     tf = node.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = Inches(0.06)
+    tf.margin_top = tf.margin_bottom = Inches(0.04)
     p = tf.paragraphs[0]
     p.alignment = PP_ALIGN.CENTER
     run(p, num + "  ", 14, True, ACCENT)
     run(p, text, 14, True, INK)
+    if num == "3":
+        p2 = tf.add_paragraph()
+        p2.alignment = PP_ALIGN.CENTER
+        run(p2, "pay $29 to reply", 11, False, SOFT)
 box(s, CX - 0.7, CY - 0.6, 1.4, 1.2, [
     ([("EMPLOYERS", 11, True, ACCENT)], {"align": PP_ALIGN.CENTER, "after": 2}),
     ([("speed it up: a whole intern class with fixed dates", 12, False, INK)], {"align": PP_ALIGN.CENTER}),
