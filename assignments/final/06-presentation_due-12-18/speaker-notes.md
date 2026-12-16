@@ -77,7 +77,7 @@ We estimate that 30 percent of sign-ups will pay for three reasons. First, users
 
 Our marketing brings 2,666 sign-ups. We estimate sharing adds 30 percent, for 3,466 total. If 30 percent pay, that gives us 1,040 members.
 
-At 29 dollars each, Year 1 revenue is 30,160 dollars. Operating profit is 19,634 dollars, after 8,300 dollars in fixed costs. We break even at 309 members, or 8.9 percent of sign-ups.
+At 29 dollars each, Year 1 revenue is 30,160 dollars. Operating profit is 19,634 dollars, after about 2,200 dollars in payment fees and support, and 8,300 dollars in fixed costs. We break even at 309 members, or 8.9 percent of sign-ups.
 
 Now I'll hand it over to Aurora to explain the platform and our partnerships.
 
@@ -159,4 +159,4 @@ Thank you. We're happy to answer your questions.
 
 ---
 
-**Total: 1,390 words (counted Dec 15), about 10.5 to 11 minutes at 130 words per minute**
+**Total: 1,402 words (counted Dec 15), about 10.5 to 11 minutes at 130 words per minute**
