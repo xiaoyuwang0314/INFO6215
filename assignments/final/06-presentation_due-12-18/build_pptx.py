@@ -212,19 +212,27 @@ def bullets(slide, x, y, w, h, items, size=16, gap=6):
 
 # ---------- 1. Product summary ----------
 s = new("Product Summary", "Verified Summer Sublets for Interns")
-band(s, L, 1.75, CW, 0.95, "What SummerNest is",
-     [("Verified summer sublets for interns  ·  ", 21, True, INK), ("Seattle", 21, True, A), (" ↔ ", 21, True, INK),
-      ("SF Bay Area", 21, True, A), ("  ·  6 schools", 21, True, INK)])
-table(s, L, 3.0, [2.2, 4.6, 5.03], [
+LW = 6.45  # left column width; phones take the right side
+band(s, L, 1.75, LW, 1.1, "What SummerNest is",
+     [("Verified summer sublets for interns. ", 19, True, INK), ("Seattle", 19, True, A), (" ↔ ", 19, True, INK),
+      ("SF Bay Area", 19, True, A), (", 6 schools", 19, True, INK)])
+table(s, L, 3.1, [1.35, 2.45, 2.65], [
     ["Segment", "Need", "We offer"],
     ["Renters", "A safe room for my internship dates", "Verified rooms matched to your dates"],
     ["Hosts", "Fill my room while I'm away", "A verified student whose dates match"],
-], size=18, row_h=0.6)
-bullets(s, L, 5.0, CW, 1.5, [
-    [("Free", 18, True, INK), (" to list and verify a room", 18, False, INK)],
-    [("$29 a year", 18, True, A), (" unlocks full details and chat", 18, False, INK)],
-    [("One membership", 18, True, INK), (" covers both roles: many students host and rent", 18, False, INK)],
-], gap=8)
+], size=15, row_h=0.6)
+bullets(s, L, 5.0, LW, 1.5, [
+    [("Free", 16, True, INK), (" to list and verify a room", 16, False, INK)],
+    [("$29 a year", 16, True, A), (" unlocks full details and chat", 16, False, INK)],
+    [("One membership", 16, True, INK), (" covers both roles", 16, False, INK)],
+], size=16, gap=7)
+MOCK = HERE.parent.parent / "midterm" / "04-mvp_due-10-22"
+PW, GAP = 2.42, 0.32  # phone width (in), gap between phones; images are 760 x 1540 px
+px = W - R - (2 * PW + GAP)
+for k, (img, cap) in enumerate([("mockup-renter.png", "Renter: verified listing"), ("mockup-host.png", "Host: verify, then join to reply")]):
+    x = px + k * (PW + GAP)
+    s.shapes.add_picture(str(MOCK / img), Inches(x), Inches(1.72), width=Inches(PW))
+    box(s, x - 0.1, 1.72 + PW * 1540 / 760 + 0.04, PW + 0.2, 0.3, [([(cap, 11, False, SOFT)], {"align": PP_ALIGN.CENTER})])
 footer(s, "Sources: SummerNest Midterm Report, Oct. 2026 (customer research, survey of 30 students).")
 notes(s, "Xiaoyu", "See speaker-notes.md")
 
@@ -304,15 +312,26 @@ bullets(s, L, 4.4, 5.8, 1.8, [
     [("Real need: ", 16, True, INK), ("offer + move-in date", 16, False, INK)],
     [("Survey: ", 16, True, INK), ("37% said they'd pay", 16, False, INK)],
 ], size=16)
-label(s, 7.3, 1.75, 5.3, "Year 1")
-table(s, 7.3, 2.05, [3.3, 1.98], [
-    ["Step", "Number"],
-    ["Sign-ups (channels)", "2,666"],
-    [[("+ viral × 1.3", 15, True, INK), ("  estimate", 12, False, SOFT)], "3,466"],
-    [[("30% pay $29", 15, True, INK)], "1,040"],
-    [[("Revenue", 16, True, A)], [("$30,160", 20, True, A)]],
-    [[("Operating profit", 15, True, INK)], [("$19,634", 16, True, INK)]],
-], size=15, row_h=0.5, highlight_rows=(4,))
+label(s, 7.3, 1.75, 5.3, "Year 1: from sign-ups to revenue")
+BX, BMAX, MAXV = 7.3, 5.28, 3466
+LIGHT = RGBColor(0x9D, 0xBF, 0xD9)
+for k, (cap, val, shown, col) in enumerate([
+        ("Sign-ups from our channels", 2666, "2,666", LIGHT),
+        ("Plus viral × 1.3 (estimate)", 3466, "3,466", LIGHT),
+        ("30% buy the $29 membership", 1040, "1,040", ACCENT)]):
+    y = 2.1 + k * 0.78
+    box(s, BX, y, BMAX, 0.28, [([(cap, 13, False, SOFT)], {})])
+    bw = BMAX * val / MAXV
+    rect(s, BX, y + 0.3, bw, 0.4, col)
+    box(s, BX + 0.12, y + 0.3, max(bw, 2.2), 0.4, [([(shown, 16, True, INK if col is LIGHT else BG)], {})],
+        anchor=MSO_ANCHOR.MIDDLE)
+    if col is ACCENT:
+        box(s, BX + bw + 0.1, y + 0.3, 2.0, 0.4, [([("members", 16, True, A)], {})],
+            anchor=MSO_ANCHOR.MIDDLE)
+box(s, BX, 4.45, BMAX, 0.8, [
+    ([("× $29 = ", 16, False, SOFT), ("$30,160", 28, True, A), ("  revenue", 16, False, SOFT)], {}),
+    ([("Operating profit ", 14, False, SOFT), ("$19,634", 14, True, INK)], {}),
+])
 band(s, 7.3, 5.35, 5.28, 0.9, "Break-even",
      [("309 members (8.9% of sign-ups)", 18, True, INK)])
 footer(s, "Sources: SummerNest Midterm Report, Oct. 2026 (funnel, survey, benchmarks); INFO 6215 Lecture 9 (value-based pricing).")
@@ -336,27 +355,63 @@ notes(s, "Aurora", "See speaker-notes.md")
 
 # ---------- 7. Flywheel + disintermediation ----------
 s = new("Multi-sided Platform", "Flywheel and Disintermediation")
-steps(s, L, 1.75, CW, [
-    ("1", "More verified rooms", ""),
-    ("2", "More renters match", ""),
-    ("3", "Hosts pay to reply", ""),
-    ("4", "More hosts list  ↻ 1", ""),
-], size=16)
-band(s, L, 2.5, CW, 0.6, "", [("Employers speed it up: ", 16, True, A), ("a whole intern class with fixed dates", 16, False, INK)])
-label(s, L, 3.4, 6.4, "Kick-start order")
-table(s, L, 3.7, [2.2, 4.2], [
+import math  # noqa: E402
+
+# Left: circular flywheel
+label(s, L, 1.7, 6.0, "The flywheel")
+CX, CY, RAD = 3.7, 4.15, 1.6
+ring = s.shapes.add_shape(9, Inches(CX - RAD), Inches(CY - RAD), Inches(2 * RAD), Inches(2 * RAD))  # oval
+ring.fill.background()
+ring.line.color.rgb = LIGHT
+ring.line.width = Pt(3)
+ring.shadow.inherit = False
+for deg in (45, 135, 225, 315):  # clockwise arrowheads between nodes
+    t = math.radians(deg)
+    ax, ay = CX + RAD * math.sin(t), CY - RAD * math.cos(t)
+    tri = s.shapes.add_shape(7, Inches(ax - 0.14), Inches(ay - 0.14), Inches(0.28), Inches(0.28))
+    tri.rotation = deg + 90
+    tri.fill.solid()
+    tri.fill.fore_color.rgb = ACCENT
+    tri.line.fill.background()
+    tri.shadow.inherit = False
+NW, NH = 1.7, 0.66
+for deg, num, text in ((0, "1", "More verified rooms"), (90, "2", "More renters match"),
+                       (180, "3", "Hosts pay to reply"), (270, "4", "More hosts list")):
+    t = math.radians(deg)
+    nx, ny = CX + RAD * math.sin(t), CY - RAD * math.cos(t)
+    node = s.shapes.add_shape(5, Inches(nx - NW / 2), Inches(ny - NH / 2), Inches(NW), Inches(NH))  # rounded rect
+    node.fill.solid()
+    node.fill.fore_color.rgb = BG
+    node.line.color.rgb = ACCENT
+    node.line.width = Pt(1.5)
+    node.shadow.inherit = False
+    tf = node.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.06)
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    run(p, num + "  ", 14, True, ACCENT)
+    run(p, text, 14, True, INK)
+box(s, CX - 0.7, CY - 0.6, 1.4, 1.2, [
+    ([("EMPLOYERS", 11, True, ACCENT)], {"align": PP_ALIGN.CENTER, "after": 2}),
+    ([("speed it up: a whole intern class with fixed dates", 12, False, INK)], {"align": PP_ALIGN.CENTER}),
+], anchor=MSO_ANCHOR.MIDDLE)
+
+# Right: kick-start order + disintermediation
+label(s, 7.1, 1.7, 5.48, "Kick-start order")
+table(s, 7.1, 2.0, [2.05, 3.43], [
     ["Side", "Focus"],
-    [[("1  Hosts", 15, True, INK), "\n", ("Jan to Feb", 12, False, SOFT)], "Scarce side: free listing, ambassadors"],
-    [[("2  Renters", 15, True, INK), "\n", ("Feb to May", 12, False, SOFT)], "Peak search; many are our hosts"],
-    [[("3  Employers", 15, True, INK), "\n", ("once rooms are live", 12, False, SOFT)], "2 to 3 via career centers"],
-], size=15, row_h=0.62)
-label(s, 7.55, 3.4, 5.03, "Preventing disintermediation")
-bullets(s, 7.55, 3.8, 5.03, 2.6, [
-    [("Charge before contact", 16, True, A), (", no commission", 16, False, INK)],
+    [[("1  Hosts", 14, True, INK), "\n", ("Jan to Feb", 11, False, SOFT)], "Scarce side: free listing, ambassadors"],
+    [[("2  Renters", 14, True, INK), "\n", ("Feb to May", 11, False, SOFT)], "Peak search; many are our hosts"],
+    [[("3  Employers", 14, True, INK), "\n", ("once rooms are live", 11, False, SOFT)], "2 to 3 via career centers"],
+], size=14, row_h=0.58)
+label(s, 7.1, 4.55, 5.48, "Preventing disintermediation")
+bullets(s, 7.1, 4.9, 5.48, 1.9, [
+    [("Charge before contact", 15, True, A), (", no commission", 15, False, INK)],
     "Contacts hidden until both are members",
     "Badge, date matching, scam reports only work here",
     "Employers renew for the dashboard",
-], size=16, gap=8)
+], size=15, gap=4)
 footer(s, "Sources: INFO 6215 Week 11 activity, Vinted worksheets (lever selector); SummerNest Midterm Report; SummerNest Growth slides, Dec. 2026.")
 notes(s, "Aurora", "See speaker-notes.md")
 
@@ -408,16 +463,54 @@ notes(s, "Aurora", "See speaker-notes.md")
 
 # ---------- 10. Beyond Year 1 ----------
 s = new("Growth & Commercialization", "Beyond Year 1")
-table(s, L, 1.85, [3.2, 2.9, 2.9, 2.83], [
-    ["", "Year 1", "Year 2", "Year 3"],
-    ["City pairs", "1", "2", "3"],
-    ["Schools", "6", "12", "18"],
-    [[("Revenue", 17, True, A), "\n", ("rough estimate", 12, False, SOFT)], [("$30,160", 22, True, A)], [("~$60,000", 22, True, A)], [("~$90,000", 22, True, A)]],
-], size=18, row_h=0.62, highlight_rows=(3,))
-bullets(s, L, 4.45, CW, 1.1, [
-    "+1 city pair and 6 schools a year, about $5,000 per school",
-    "Leaves out employer sales and returning members (conservative)",
-], size=17, gap=6)
+from pptx.chart.data import CategoryChartData  # noqa: E402
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION  # noqa: E402
+
+label(s, L, 1.7, 7.0, "Revenue (rough estimate)")
+cd = CategoryChartData()
+cd.categories = ["Year 1\n1 city pair · 6 schools", "Year 2\n2 pairs · 12 schools", "Year 3\n3 pairs · 18 schools"]
+cd.add_series("Revenue", (30160, 60000, 90000))
+gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(L), Inches(1.95), Inches(7.0), Inches(3.45), cd)
+ch = gf.chart
+ch.has_legend = False
+ch.has_title = False
+ch.font.name, ch.font.size = FONT, Pt(13)
+ch.font.color.rgb = INK
+va = ch.value_axis
+va.visible = False
+va.has_major_gridlines = False
+va.maximum_scale = 105000
+va.minimum_scale = 0
+ca = ch.category_axis
+ca.format.line.color.rgb = INK
+ca.tick_labels.font.size = Pt(13)
+ca.tick_labels.font.color.rgb = SOFT
+plot = ch.plots[0]
+plot.gap_width = 70
+ser = plot.series[0]
+ser.format.fill.solid()
+ser.format.fill.fore_color.rgb = ACCENT
+for idx, lab in enumerate(["$30,160", "~$60,000", "~$90,000"]):
+    pt = ser.points[idx]
+    if idx == 0:
+        pt.format.fill.solid()
+        pt.format.fill.fore_color.rgb = ACCENT
+    else:
+        pt.format.fill.solid()
+        pt.format.fill.fore_color.rgb = LIGHT
+    dl = pt.data_label
+    dl.position = XL_LABEL_POSITION.OUTSIDE_END
+    tf = dl.text_frame
+    tf.text = lab
+    f = tf.paragraphs[0].runs[0].font
+    f.name, f.size, f.bold = FONT, Pt(18), True
+    f.color.rgb = ACCENT
+label(s, 8.3, 1.7, 4.28, "Assumptions")
+bullets(s, 8.3, 2.05, 4.28, 3.3, [
+    "+1 city pair and 6 schools a year",
+    "About $5,000 per school, like Year 1",
+    "Leaves out employer sales and returning members, so it's conservative",
+], size=16, gap=10)
 band(s, L, 5.55, CW, 0.85, "SummerNest in one line",
      [("Every room verified in person, matched to your internship dates, for $29 a year.  ", 18, True, INK), ("Thank you!", 18, True, A)])
 footer(s, "Sources: SummerNest Final Report, Dec. 2026.", ai=True)

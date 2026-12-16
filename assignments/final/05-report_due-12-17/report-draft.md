@@ -19,6 +19,10 @@ SummerNest is a verified sublet marketplace for students who move to another cit
 
 Hosts list their empty room for free. To get the "Room verified ✓" badge, they upload a photo of themselves holding their ID inside the room, plus five photos from different angles, and our team reviews each one. Renters search by city and internship dates and see a free preview: a summary, one cover photo and the badge. A $29 one-year membership unlocks all photos, full details and chat. The sublease itself is arranged directly between members.
 
+![Renter view: a verified listing with locked details](../../midterm/04-mvp_due-10-22/mockup-renter.png) ![Host view: verify the room, then join to reply](../../midterm/04-mvp_due-10-22/mockup-host.png)
+
+*Figure 1. SummerNest app mock-ups from our midterm MVP.*
+
 ### Customer segments and jobs to be done
 
 | | Renters: interns moving to a new city | Hosts: students leaving for the summer |
